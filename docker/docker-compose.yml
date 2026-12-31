@@ -1,0 +1,31 @@
+services:
+  fhir-mcp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: fhir-mcp-stdio
+    restart: unless-stopped
+    stdin_open: true
+    volumes:
+      - ../data/index:/app/data/index:ro
+    environment:
+      - FHIR_MCP_INDEX_PATH=/app/data/index/fhir_index.sqlite
+      - FHIR_MCP_LOG_LEVEL=${LOG_LEVEL:-INFO}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512m
+        reservations:
+          cpus: "0.25"
+          memory: 128m
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

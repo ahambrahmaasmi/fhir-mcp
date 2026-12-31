@@ -1,0 +1,11 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "administrative-gender",
+  "url": "https://example.org/fhir/CodeSystem/administrative-gender",
+  "name": "AdministrativeGender",
+  "title": "Demo AdministrativeGender CodeSystem",
+  "status": "draft",
+  "description": "Synthetic demo for testing AdministrativeGender lookups in FHIR-MCP. Incomplete example for local use only.",
+  "experimental": true,
+  "version": "0.1.0"
+}

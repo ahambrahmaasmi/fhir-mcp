@@ -1,0 +1,9 @@
+{
+  "name": "demo.fhir.r4",
+  "version": "0.1.0",
+  "fhirVersion": "4.0.1",
+  "type": "fhir.ig",
+  "dependencies": {},
+  "license": "MIT",
+  "description": "Synthetic FHIR-MCP lookup examples only."
+}

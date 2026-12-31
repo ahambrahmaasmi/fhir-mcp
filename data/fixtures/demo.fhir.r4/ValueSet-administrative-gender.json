@@ -1,0 +1,11 @@
+{
+  "resourceType": "ValueSet",
+  "id": "administrative-gender",
+  "url": "https://example.org/fhir/ValueSet/administrative-gender",
+  "name": "AdministrativeGender",
+  "title": "Demo AdministrativeGender ValueSet",
+  "status": "draft",
+  "description": "Synthetic demo for testing AdministrativeGender lookups in FHIR-MCP. Incomplete example for local use only.",
+  "experimental": true,
+  "version": "0.1.0"
+}

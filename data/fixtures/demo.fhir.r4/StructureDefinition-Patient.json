@@ -1,0 +1,30 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "Patient",
+  "url": "https://example.org/fhir/StructureDefinition/Patient",
+  "name": "Patient",
+  "title": "Demo Patient StructureDefinition",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "description": "Synthetic demo for testing Patient lookups in FHIR-MCP. Incomplete example for local use only.",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient",
+        "path": "Patient"
+      },
+      {
+        "id": "Patient.name",
+        "path": "Patient.name",
+        "short": "Example field for the demo search"
+      }
+    ]
+  },
+  "experimental": true,
+  "version": "0.1.0",
+  "derivation": "constraint"
+}

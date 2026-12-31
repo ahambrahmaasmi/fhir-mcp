@@ -1,0 +1,12 @@
+FHIR-MCP demo definitions
+
+The demo.fhir.r4 package contains three synthetic lookup examples for FHIR R4
+(4.0.1). The Patient StructureDefinition, administrative-gender ValueSet and
+CodeSystem use example.org identifiers and original demo text. These MIT-licensed
+test definitions are incomplete and experimental. They contain no patient
+records, expanded terminology, or bundled specification package.
+
+The resource names and baseDefinition reference identify concepts from HL7
+FHIR. FHIR is a registered trademark of Health Level Seven International.
+This is an independent project. See https://hl7.org/fhir/R4/ for the
+published specification. Packages you add retain their own terms.

@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.7"
+          enable-cache: true
+      - run: uv sync --locked --all-extras
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked mypy apps packages scripts
+      - run: uv run --locked bandit -c pyproject.toml -r apps packages scripts -q
+      - run: uv run --locked pytest
+      - run: uv run --locked pip-audit --local --skip-editable --progress-spinner off
+      - run: uv build
+      - run: uv run --locked twine check --strict dist/*
+      - name: Install wheel in an isolated environment
+        run: |
+          uv venv --python ${{ matrix.python }} /tmp/fhir-wheel
+          uv pip install --python /tmp/fhir-wheel/bin/python dist/*.whl
+          export FHIR_MCP_FIXTURES_DIR="$PWD/data/fixtures"
+          cd "$(mktemp -d)"
+          /tmp/fhir-wheel/bin/fhir-mcp-index
+          /tmp/fhir-wheel/bin/python -m scripts.smoke_mcp
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+        env:
+          POSTGRES_USER: fhir_mcp
+          POSTGRES_DB: fhir_mcp
+          POSTGRES_PASSWORD: ci-only-temporary-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U fhir_mcp -d fhir_mcp"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      FHIR_MCP_PG_HOST: 127.0.0.1
+      FHIR_MCP_PG_USER: fhir_mcp
+      FHIR_MCP_PG_DATABASE: fhir_mcp
+      FHIR_MCP_PG_PASSWORD: ci-only-temporary-password
+      FHIR_MCP_TEST_POSTGRES: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.7"
+      - run: uv sync --locked --all-extras
+      - run: uv run --locked pytest tests/test_postgres.py tests/test_lookup.py
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -f docker/Dockerfile -t fhir-mcp:ci .
+      - name: Read the demo definition over stdio
+        run: docker run --rm -i --entrypoint python fhir-mcp:ci -m scripts.smoke_mcp
+      - run: docker build -f docker/Dockerfile.postgres -t fhir-mcp-postgres:local .
+      - name: Read the demo definition over HTTP with disposable PostgreSQL
+        run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          compose=(docker compose -f docker/docker-compose.postgres.yml)
+          trap '"${compose[@]}" down -v' EXIT
+          "${compose[@]}" up -d --no-build --wait --wait-timeout 120
+          docker run --rm --network host --entrypoint python fhir-mcp:ci \
+            -m scripts.smoke_mcp --url http://127.0.0.1:8080/mcp

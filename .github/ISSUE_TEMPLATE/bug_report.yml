@@ -1,0 +1,17 @@
+name: Bug report
+description: What did you expect, what happened, and how can we reproduce it with synthetic data?
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Omit patient data, credentials, private URLs and identifying logs. Report vulnerabilities privately via Security.
+  - type: textarea
+    id: details
+    attributes:
+      label: Bug report
+      description: What did you expect, what happened, and how can we reproduce it with synthetic data?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Commit, Python version, transport and backend

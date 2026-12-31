@@ -1,0 +1,17 @@
+name: Feature request
+description: Which specification lookup is missing? Give a synthetic example and expected result.
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Omit patient data, credentials, private URLs and identifying logs. Report vulnerabilities privately via Security.
+  - type: textarea
+    id: details
+    attributes:
+      label: Feature request
+      description: Which specification lookup is missing? Give a synthetic example and expected result.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Commit, Python version, transport and backend

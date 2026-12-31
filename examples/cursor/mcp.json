@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fhir-mcp": {
+      "command": "/path/to/fhir-mcp/.venv/bin/fhir-mcp",
+      "env": {
+        "FHIR_MCP_INDEX_PATH": "/path/to/fhir-mcp/data/index/fhir_index.sqlite"
+      }
+    }
+  }
+}
