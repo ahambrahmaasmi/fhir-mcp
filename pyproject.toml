@@ -22,7 +22,7 @@ dependencies = [
     "mcp>=2.3,<3",
     "pydantic>=2.14.4,<3",
     "pydantic-settings>=2.16.4,<3",
-    "starlette>=1.10,<2",
+    "starlette>=1.11.2,<2",
     "uvicorn>=0.54,<1",
 ]
 
