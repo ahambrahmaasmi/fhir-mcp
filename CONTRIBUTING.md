@@ -10,6 +10,26 @@ An accepted change is applied upstream with contributor credit and included in t
 sync. The maintainer closes the public pull request with a link to the commit. The
 public commit ID may differ from your original. Contributions use the [MIT license](LICENSE).
 
+## Commit messages and pull requests
+
+Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+for each commit and the PR title. Use a scope in this project. Write
+`type(scope): description` with a short imperative description. The scope names
+the affected area in lowercase letters or digits, with `-`, `_`, `.` or `/` as separators.
+
+- `fix(index): preserve the previous index on failure`
+- `test(fixtures): verify the exact demo Patient canonical URL`
+- `feat(mcp)!: change the definition response format`
+
+Use `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or
+`revert`. Mark breaking changes with `!` before the colon and explain migration in the
+PR body under `BREAKING CHANGE:`. Include the reason for the change, verification
+results and any compatibility or rollback instructions. Link related issues when applicable.
+
+The `conventional-pr` check validates the title on PR creation, edits, reopening,
+new commits and readiness for review. The title becomes the default squash subject.
+Keep the accepted title when merging, including for single-commit and dependency PRs.
+
 ## Local checks
 
 Use Python 3.13 or 3.14 with SQLite FTS5. Run `uv sync --locked --all-extras` and the
