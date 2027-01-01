@@ -2,13 +2,20 @@ version: 2
 updates:
   - package-ecosystem: uv
     directory: /
+    commit-message:
+      prefix: "build(deps)"
+      prefix-development: "build(deps-dev)"
     schedule:
       interval: weekly
   - package-ecosystem: github-actions
     directory: /
+    commit-message:
+      prefix: "ci(actions)"
     schedule:
       interval: weekly
   - package-ecosystem: docker
     directory: /docker
+    commit-message:
+      prefix: "build(docker)"
     schedule:
       interval: weekly
