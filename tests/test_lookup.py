@@ -84,7 +84,7 @@ def test_demo_only_on_first_run(indexed_db, monkeypatch):
     meta, payload = sqlite_store.get_definition_by_name("R4", "StructureDefinition", "Patient")
     assert meta["package_name"] == "demo.fhir.r4"
     assert "demo" in meta["title"].lower()
-    assert "example.org" in json.loads(payload)["url"]
+    assert json.loads(payload)["url"] == "https://example.org/fhir/StructureDefinition/Patient"
     before = indexed_db.read_bytes()
     monkeypatch.setenv("FHIR_MCP_PACKAGES_DIR", str(indexed_db.parent / "missing"))
     with pytest.raises(ValueError):
