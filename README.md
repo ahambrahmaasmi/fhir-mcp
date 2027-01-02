@@ -1,12 +1,38 @@
-# fhir-mcp
+<h1 align="center">fhir-mcp</h1>
 
-A local-first, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server for exploring FHIR specifications, implementation guides, and US Core profiles. Uses the official [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), SQLite FTS5 by default, and optional PostgreSQL full-text search.
+<p align="center">
+  <strong>Read-only FHIR tools for MCP clients</strong><br />
+  Search local implementation guides and look up US Core profiles by version.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-007ec6.svg" alt="MIT license" /></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.13%2B-3776ab.svg" alt="Python 3.13 or later" /></a>
+  <a href="docs/hosting.md#configuration"><img src="https://img.shields.io/badge/storage-SQLite_%7C_PostgreSQL-316192.svg" alt="SQLite or PostgreSQL" /></a>
+</p>
+
+<p align="center">
+  <a href="docs/tools_and_resources.md">Documentation</a> ·
+  <a href="SUPPORT.md">Support</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick&nbsp;start</a> ·
+  <a href="#connect-claude-desktop-or-cursor">Clients</a> ·
+  <a href="#tools">Tools</a> ·
+  <a href="#streamable-http">Streamable&nbsp;HTTP</a> ·
+  <a href="#postgresql">PostgreSQL</a> ·
+  <a href="#docker-and-tilt">Docker</a>
+</p>
+
+---
 
 **Alpha · 0.1.0.** Explore public definitions and compare metadata across releases. This server does not validate instances, certify conformance, or provide clinical advice. **Keep patient data out of queries, prompts, logs, and issue reports.** MCP clients may forward results to their model provider.
 
 ## Quick start
 
-Requires Python 3.13+ with SQLite FTS5, and [uv](https://docs.astral.sh/uv/). Python 3.13 and 3.14 are checked in CI. Docker and Tilt are optional.
+Requires Python 3.13+ and [uv](https://docs.astral.sh/uv/). SQLite FTS5 powers full-text search by default. CI checks Python 3.13 and 3.14. PostgreSQL, Docker, and Tilt are optional.
 
 ```sh
 git clone https://github.com/ahambrahmaasmi/fhir-mcp.git
@@ -39,7 +65,7 @@ After building an index, replace the paths in this configuration with your absol
 }
 ```
 
-The server speaks standard MCP over stdio by default, with logs sent to stderr. Example configuration files are in [examples/](examples/).
+The read-only server uses the official [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) and speaks the [Model Context Protocol](https://modelcontextprotocol.io/) over stdio by default. Logs go to stderr. Example configuration files are in [examples/](examples/).
 
 ## Tools
 
